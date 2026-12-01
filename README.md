@@ -52,10 +52,6 @@ You can run the web version without installing Flutter or downloading the projec
 
 5. In the **Ports** tab, open port **8080** in your browser. On the login screen, select **Continue in Demo Mode (Web / Local Test)**.
 
-Demo-mode changes are stored in that browser only; they are not shared with other people viewing the demo. To stop the app, press `q` in the terminal running `flutter run`.
-
-For Firebase-backed data rather than the local demo, configure Firebase for web with FlutterFire and provide a valid `lib/firebase_options.dart`. The current database rules in `database.rules.json` expired in June 2025 and must be updated before Realtime Database access will work.
-
 ## Setup
 
 ### Clone the repository
