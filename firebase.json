@@ -1,0 +1,1 @@
+{"database":{"rules":"database.rules.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"carecireapp","appId":"1:55724894309:android:de1f845cc8b2ab3a863e8c","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"carecireapp","configurations":{"android":"1:55724894309:android:de1f845cc8b2ab3a863e8c"}}}}}}
