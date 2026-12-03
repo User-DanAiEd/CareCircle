@@ -1,6 +1,6 @@
 # CareCircle: The Prototype
 
-A community-building app prototype intended to connect caregivers with elderly family members, and potentially support local businesses or shared resources. Developed as part of a mobile application development collaboration project.
+A community-building app prototype intended to connect volunteers to community-based events to help local businesses or shared resources. Developed as part of a mobile application development collaboration project.
 
 ## Prerequisites
 
