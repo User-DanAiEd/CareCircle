@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'events_page.dart';
 import 'event_details_page.dart';
+
+/// Parses event dates formatted either as ISO-8601 (`2025-03-15`) or `MMM d, yyyy` (`Mar 15, 2025`).
+DateTime parseEventDate(String rawDate) {
+  final trimmed = rawDate.trim();
+  return DateTime.tryParse(trimmed) ?? DateFormat('MMM d, yyyy').parse(trimmed);
+}
 
 /// Shared Event model
 class Event {

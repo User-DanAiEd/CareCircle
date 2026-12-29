@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'main_event_hub.dart';
 import 'registration_confirmation_page.dart';
 
@@ -25,10 +26,15 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
     return widget.allEvents //Go through all the events
         .where((eventMap) { //Keep only events that meet the following conditions
       try {
-        final eventDate = DateTime.parse( // Convert the event's date string to a DateTime object.
-            eventMap['date']!.replaceAll(RegExp(r'[A-Za-z]+ '), '').replaceAll(',', '')); // Clean up the date string.
-        final eventTimeParts = eventMap['time']!.split(':'); // Split the time string into hours and minutes.
-        final eventDateTime = eventDate.add(Duration(hours: int.parse(eventTimeParts[0]), minutes: int.parse(eventTimeParts[1].split(' ').first))); // Combine date and time.
+        final eventDate = parseEventDate(eventMap['date']!);
+        final parsedTime = DateFormat('h:mm a').parse(eventMap['time']!.trim());
+        final eventDateTime = DateTime(
+          eventDate.year,
+          eventDate.month,
+          eventDate.day,
+          parsedTime.hour,
+          parsedTime.minute,
+        );
         return eventDateTime.isAfter(now) && eventMap['title'] != registeredEvent.title; // Check if the event is in the future and not the currently viewed event.
       } catch (e) {
         debugPrint("Error parsing date/time for upcoming event: ${eventMap['title']}");
