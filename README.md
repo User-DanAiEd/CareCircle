@@ -4,19 +4,22 @@ A community-building app prototype intended to connect volunteers to community-b
 
 ## Prerequisites
 
+Before running the application, ensure you have the following installed:
+
 - Git installed and available in your terminal.
 - Flutter SDK (stable channel) installed and added to your `PATH`.
-- VS Code with the Flutter and Dart extensions, or Android Studio with the Flutter and Dart plugins.
-- Android Studio's Android SDK and an Android emulator, or a connected Android device with USB debugging enabled.
+- [Google Antigravity](https://antigravity.google/) IDE installed for project development and code editing.
+- Android Studio with the Android SDK and an Android emulator, or a connected Android device with USB debugging enabled.
 - An iOS simulator or device is supported only when developing on macOS.
 
 If this repository includes a Java/MySQL backend, install and configure those separately using the backend's instructions. `flutter pub get` only fetches Dart/Flutter packages; it does not install or configure MySQL.
 
-## Try the web demo in GitHub Codespaces
+## Try the Web Demo in GitHub Codespaces
 
 You can run the web version without installing Flutter or downloading the project onto your computer. GitHub checks the repository out into a cloud Codespace; the app runs there and opens in your browser. You will need permission to access this repository and an available Codespaces quota.
 
 1. On the repository page, select **Code** → **Codespaces** → **Create codespace on main**.
+
 2. In the Codespace terminal, install the Flutter stable SDK. This downloads Flutter into the Codespace, not onto your computer:
 
    ```bash
@@ -52,27 +55,95 @@ You can run the web version without installing Flutter or downloading the projec
 
 5. In the **Ports** tab, open port **8080** in your browser. On the login screen, select **Continue in Demo Mode (Web / Local Test)**.
 
-## Setup
+## Setup Using Google Antigravity
 
-### Clone the repository
+### 1. Clone the Repository
 
-In VS Code, open the Command Palette (`Ctrl+Shift+P`), choose **Git: Clone**, paste the repository's full GitHub URL, then choose a parent folder for the clone and open the cloned project.
-
-Or run these commands in a terminal, replacing `OWNER` and `REPOSITORY` with the actual GitHub account or organization and repository name:
+If you have not downloaded the repository yet, open a terminal and run the following commands, replacing `OWNER` and `REPOSITORY` with the actual GitHub account or organization and repository name:
 
 ```powershell
 git clone https://github.com/OWNER/REPOSITORY.git
 cd REPOSITORY
 ```
 
-### Install packages and run
+Alternatively, if you already have the project downloaded, you can skip this step.
 
-From the cloned repository's root folder (the one containing `pubspec.yaml`), run:
+### 2. Open the Project in Google Antigravity
+
+1. Launch **Google Antigravity**.
+2. Create a new project or workspace.
+3. Select **Add Folder** and locate your cloned CareCircle repository.
+4. Open the project folder containing `pubspec.yaml`.
+5. Allow Antigravity to access the project directory if prompted.
+
+You should now be able to browse, edit, and manage your Flutter project files directly in Antigravity.
+
+### 3. Open the Integrated Terminal
+
+Open the integrated terminal in Antigravity, or use an external terminal opened at the CareCircle project root directory.
+
+Make sure the terminal is in the directory containing `pubspec.yaml`.
+
+### 4. Install Flutter Dependencies
+
+Run the following command to download the required Flutter and Dart packages:
 
 ```powershell
 flutter pub get
+```
+
+Wait for the dependencies to finish installing before proceeding.
+
+### 5. Check Available Devices
+
+To check whether your Android emulator or connected device is detected, run:
+
+```powershell
 flutter devices
+```
+
+If you are using an Android emulator, start it through Android Studio's Device Manager before proceeding.
+
+### 6. Launch the Application
+
+Once your device is ready, run:
+
+```powershell
 flutter run
 ```
 
-Select or start an Android emulator before running `flutter run`. If Flutter reports that a device is unavailable, check the emulator or device connection and run `flutter devices` again.
+Flutter will build and launch the CareCircle application on the selected device.
+
+If multiple devices are available, Flutter may prompt you to select a target device.
+
+## Troubleshooting
+
+If you encounter problems while launching the application, try the following:
+
+**Flutter command not recognised**
+
+Ensure that the Flutter SDK is installed correctly and its `bin` directory has been added to your system's `PATH`.
+
+**Dependencies or package errors**
+
+Run the following commands:
+
+```powershell
+flutter clean
+flutter pub get
+```
+
+**Android device or emulator not detected**
+
+Check that your Android emulator is running or that your physical device has USB debugging enabled. Then run:
+
+```powershell
+flutter devices
+flutter doctor
+```
+
+**Application fails to launch**
+
+Check the error messages in the terminal and verify that all required dependencies, SDKs, and project configurations are installed correctly.
+
+For additional Flutter setup guidance, refer to the [official Flutter documentation](https://docs.flutter.dev/get-started/install).
